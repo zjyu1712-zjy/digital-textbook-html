@@ -27,7 +27,7 @@ async function screen(p,name){
 async function run(){
  b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE,headless:true});
  const p=await page();report.browser=await p.evaluate(()=>navigator.userAgent);
- assert.equal(await p.evaluate(()=>DTH.course.version),'2.8.0');
+ assert.equal(await p.evaluate(()=>DTH.course.version),'2.9.0');
  await go(p,'today');await p.click('#day-week summary');
  assert.equal(await p.locator('.week-row').count(),7);
  await p.click('#day-config summary');await p.fill('[name=minutes]','5');await p.selectOption('[name=focus]','new');await p.check('[name=timing]');await p.click('#day-config button');await ready(p);
@@ -43,7 +43,7 @@ async function run(){
  assert.equal((await backup(p)).tables.attempts.length,0);
  pass('opt-in elapsed time ignores idle excess and does not imply mastery');
  await go(p,'sources');
- assert.match(await p.textContent('.part-sources'),/已绑定解析的小问 7 \/ 7/);
+ assert.match(await p.textContent('.part-sources'),/已绑定解析的小问 10 \/ 10/);
  await go(p,'question/q1');assert.equal(await p.locator('#answer-slot .part-sources').count(),0);
  await p.click('#show-answer');await p.click('#answer-slot .part-sources summary');
  assert.equal(await p.locator('#answer-slot .part-row').count(),2);
