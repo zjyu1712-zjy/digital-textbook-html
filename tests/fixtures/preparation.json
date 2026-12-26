@@ -2324,7 +2324,7 @@
       "reviewer": "Playwright 与 Edge",
       "method": "macOS Edge 159.0.4402.72，file:// 断网打开，1440 与 390 像素。逐路由检查候选页。",
       "evidence": "2.9.0 自编示例，验收记录写入前的渲染结果。无远程请求、脚本报错或横向溢出，检查了本章全部小节和题目的作答入口及答案显示。",
-      "checkedAt": "2026-12-26T20:43:27+08:00",
+      "checkedAt": "2026-12-26T20:59:05+08:00",
       "targetIds": [
         "ratio",
         "weighted",
@@ -2341,11 +2341,11 @@
         "作答控件、答案隐藏与展开",
         "公式错误与页面横向溢出"
       ],
-      "artifactSHA256": "501c4363859c134a79a511f3937d0667196623c5023c3aef40b6af128c7c6f7c",
+      "artifactSHA256": "6b7840e8aa41b233153bcf0f24be58baebd71202ef0b165ac28b094560937f6d",
       "binding": {
         "version": 1,
         "fingerprint": "f4010fdc7fa7d76624c9261ef925d7ad7615b32e1be15b8db18b56e431b40bb0",
-        "rendererFingerprint": "add998cef9b9db590bb5d4292b1bb3f19537099d613981c8c3f4d14c5fb54971"
+        "rendererFingerprint": "1a12a0b9806c7d9b8c57554ae4c5e22563930f449a9cbbacbcdac59dba7391b8"
       }
     },
     {
@@ -2355,7 +2355,7 @@
       "reviewer": "候选页截图复核（AI）",
       "method": "macOS Edge 159.0.4402.72，file:// 断网打开，1440 与 390 像素。逐页对照宽屏与窄屏的候选页截图。",
       "evidence": "2.9.0 自编示例，验收记录写入前的渲染结果。复查了备考图解、知识标记和各题宽窄屏布局。",
-      "checkedAt": "2026-12-26T20:43:27+08:00",
+      "checkedAt": "2026-12-26T20:59:05+08:00",
       "targetIds": [
         "ratio",
         "weighted",
@@ -2371,11 +2371,11 @@
         "题干、输入区和展开解析",
         "数字换行、遮挡与截断"
       ],
-      "artifactSHA256": "501c4363859c134a79a511f3937d0667196623c5023c3aef40b6af128c7c6f7c",
+      "artifactSHA256": "6b7840e8aa41b233153bcf0f24be58baebd71202ef0b165ac28b094560937f6d",
       "binding": {
         "version": 1,
         "fingerprint": "f4010fdc7fa7d76624c9261ef925d7ad7615b32e1be15b8db18b56e431b40bb0",
-        "rendererFingerprint": "add998cef9b9db590bb5d4292b1bb3f19537099d613981c8c3f4d14c5fb54971"
+        "rendererFingerprint": "1a12a0b9806c7d9b8c57554ae4c5e22563930f449a9cbbacbcdac59dba7391b8"
       }
     }
   ]

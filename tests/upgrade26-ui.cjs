@@ -44,6 +44,8 @@ async function run(){
  pass('opt-in elapsed time ignores idle excess and does not imply mastery');
  await go(p,'sources');
  assert.match(await p.textContent('.part-sources'),/已绑定解析的小问 10 \/ 10/);
+ const summary=await p.textContent('.part-sources');
+ for(const term of ['各问结论已定位 10 / 10','原段共 24 处','已关联 13 处','已核对回答要素 23 项','已定位原句 45 / 45','按题设复算 2 项'])assert.ok(summary.includes(term),term);
  await go(p,'question/q1');assert.equal(await p.locator('#answer-slot .part-sources').count(),0);
  await p.click('#show-answer');await p.click('#answer-slot .part-sources summary');
  assert.equal(await p.locator('#answer-slot .part-row').count(),2);
