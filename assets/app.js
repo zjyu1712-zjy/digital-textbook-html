@@ -78,10 +78,11 @@ function save(){const e=active;if(!e||e.submitted)return Promise.resolve();if(!c
  if(!e.edits)e.edits=e.draft.partEdits||DTHQuiz.editTimes(e.q,[],{},e.draft.answers,e.draft.startedAt||e.draft.updatedAt||at);
  const partEdits=e.edits=DTHQuiz.editTimes(e.q,e.edits,e.lastAnswers||e.draft.answers,answers,at);
  e.lastAnswers=answers;
+ const viewedAnswerVersion=e.viewedAnswerVersion??e.draft.viewedAnswerVersion;
  const viewedAt=e.viewedAt||e.draft.viewedAt,viewedAnswer=!!viewedAt||!!e.draft.viewedAnswer;
  e.draft.answers=clone(answers);memoryDrafts.set(e.q.id,clone(e.draft));unsavedDraftIds.add(e.q.id);D.pending++;status('正在保存…');
  const job=e.chain=(e.chain||Promise.resolve()).catch(()=>{}).then(async()=>{if(!canWrite())throw Error('此入口无法保存到浏览器，请保持页面并导出未保存草稿');
- const next={...e.draft,answers,partEdits,viewedAnswer,...(viewedAt?{viewedAt}:{})};try{e.draft=await D.db.saveDraft(next)}catch(err){if(err.name==='DraftConflictError'){e.draft=await D.db.saveDraft({...next,id:uid(),rev:0,forkOf:next.id});notice('检测到另一页面修改，已另存独立草稿。')}else throw err}e.error=null;
+ const next={...e.draft,answers,partEdits,viewedAnswer,...(viewedAt?{viewedAt}:{}),...(viewedAnswerVersion!==undefined?{viewedAnswerVersion}:{})};try{e.draft=await D.db.saveDraft(next)}catch(err){if(err.name==='DraftConflictError'){e.draft=await D.db.saveDraft({...next,id:uid(),rev:0,forkOf:next.id});notice('检测到另一页面修改，已另存独立草稿。')}else throw err}e.error=null;
  // Only the newest write owns the cached answers and the draft indicator. Reading events also use D.pending.
  if(e.chain===job){memoryDrafts.set(e.q.id,clone(e.draft));unsavedDraftIds.delete(e.q.id);}
  }).catch(err=>{e.error=err;if(e.chain===job&&active===e){status('保存失败 · 当前输入未可靠保存',true);notice(err.message)}}).finally(()=>{D.pending--;if(e.chain===job&&active===e&&!e.submitted&&!e.error&&canWrite())status('已保存 · 本次草稿');});return e.chain}
@@ -170,6 +171,7 @@ async function showAnswer(){
  if(canWrite()){
   if(draft){
    // Keep the first time for old backups. Record each new display separately.
+   e.viewedAnswerVersion??=e.draft.viewedAt?(e.draft.viewedAnswerVersion??e.draft.answerVersion):e.q.answer.version;
    e.viewedAt??=e.draft.viewedAt||new Date().toISOString();
    e.draft.viewedAnswer=true;
    await save();
@@ -393,6 +395,7 @@ async function go(next,force=false,options={}){
  else if(target&&type!=='focus')DTHStudy.aim(target);
  else scrollTo(0,0);
  DTHLibrary.followPoint?.(route);
+ if(type==='focus'&&options.feedbackDemo)DTHDeepReading.focusExample(main,target);
  D.ready=true;
  await savePosition();
  if(seq!==sequence)return;
@@ -400,7 +403,7 @@ async function go(next,force=false,options={}){
 if(notebookUpdate&&/^(mistakes|history)(\/|$)/.test(route)){notebookUpdate=false;queueMicrotask(()=>go(route,true))}
  }catch(e){if(seq!==sequence)return;main.innerHTML='<p class="warning">'+esc(e.message)+'</p>';notice(e.message)}}
 function historyReplace(r){window.history.replaceState(null,'','#'+r)}
-document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(a){ev.preventDefault();if(a.dataset.knowledge)returnTo='question/'+a.dataset.knowledge;go(a.getAttribute('href').slice(1))}});
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(a){ev.preventDefault();if(a.dataset.knowledge)returnTo='question/'+a.dataset.knowledge;go(a.getAttribute('href').slice(1),false,{feedbackDemo:a.hasAttribute('data-feedback-demo')})}});
 // Save the first scroll immediately, then coalesce the rest of a gesture.
 window.addEventListener('scroll',()=>{
  if(!D.ready||resizeFrame||innerWidth!==layoutWidth)return;
